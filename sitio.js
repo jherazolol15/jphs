@@ -1,7 +1,8 @@
 const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.etapa').forEach(etapa=>{
-  const c=etapa.querySelector('.carrusel'),total=c.children.length;
-  if(total<2)return;
+  const c=etapa.querySelector('.carrusel');
+  if(!c||c.children.length<2)return;
+  const total=c.children.length;
   let visible=false,encima=false,pausaHasta=0;
   const mover=d=>{const paso=c.clientWidth+12,i=(Math.round(c.scrollLeft/paso)+d+total)%total;c.scrollTo({left:i*paso,behavior:calma?'auto':'smooth'})};
   const pausar=()=>{pausaHasta=Date.now()+8000};
@@ -19,7 +20,7 @@ document.querySelectorAll('.etapa').forEach(etapa=>{
 
 (()=>{
   const ver=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;e.target.style.setProperty('--d',Math.min(n++,5)*70+'ms');e.target.classList.add('in');ver.unobserve(e.target)})},{rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('.sec h2,.tray>h2,.tray>h3,.sobre img,.sobre p,.datos li,.serv .cabeza img,.serv article,.metodo blockquote,.metodo .intro,.metodo .lista,.metodo .boton-metodo,.metodo article,.metodo .cta,.cab-pag .pag,.cab-pag blockquote,.etapa,.titulos li,.jornada,.forma details,.proy h3,.proy details,.club .escudo,.club p,.club .campeones,.club .enlaces,.contacto .botones').forEach(el=>{el.classList.add('r');ver.observe(el)});
+  document.querySelectorAll('.sec h2,.tray>h2,.tray>h3,.sobre img,.sobre p,.datos li,.serv .cabeza img,.serv article,.metodo blockquote,.metodo .intro,.metodo .lista,.metodo .boton-metodo,.metodo article,.metodo .cta,.metodo .videos,.cab-pag .pag,.cab-pag blockquote,.etapa,.titulos li,.jornada,.forma details,.proy h3,.proy details,.club .escudo,.club p,.club .campeones,.club .enlaces,.contacto .botones').forEach(el=>{el.classList.add('r');ver.observe(el)});
 
   const barra=document.querySelector('.barra'),burger=barra.querySelector('.burger'),menu=barra.querySelector('.menu'),flota=document.querySelector('.flota');
   const cerrar=()=>{barra.classList.remove('abierto');burger.setAttribute('aria-expanded','false')};
@@ -55,4 +56,12 @@ document.querySelectorAll('.etapa').forEach(etapa=>{
     if(!d||!d.count)return;
     p.querySelector('b').textContent=d.count;p.hidden=false;
   }).catch(()=>{});
+})();
+
+(()=>{
+  const vids=[...document.querySelectorAll('.videos video')];
+  if(!vids.length)return;
+  if(calma){vids.forEach(v=>{v.controls=true});return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.5});
+  vids.forEach(v=>io.observe(v));
 })();

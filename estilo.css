@@ -207,3 +207,5 @@ details[open]>div,.forma details[open]>ul{animation:subir 300ms var(--salida)}
 @media(min-width:1100px){.menu a[aria-current="page"]{background:none}.menu a[aria-current="page"]::after{transform:scaleX(1)}}
 .metodo .galeria{margin-top:44px}
 .metodo .galeria h2{margin-bottom:8px}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.videos video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--noche)}
