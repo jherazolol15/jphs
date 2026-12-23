@@ -210,3 +210,5 @@ details[open]>div,.forma details[open]>ul{animation:subir 300ms var(--salida)}
 .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
 .videos video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--noche)}
 .videos video:last-child:nth-child(odd){grid-column:1/-1}
+.club .campeones.ancha{max-width:560px;border-radius:12px}
+.serv .foto-serv{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:14px}
