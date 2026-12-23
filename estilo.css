@@ -212,3 +212,7 @@ details[open]>div,.forma details[open]>ul{animation:subir 300ms var(--salida)}
 .videos video:last-child:nth-child(odd){grid-column:1/-1}
 .club .campeones.ancha{max-width:560px;border-radius:12px}
 .serv .foto-serv{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:14px}
+.metodo .fase{margin-top:36px}
+.metodo .fase h2{margin-bottom:14px}
+.metodo .mas{margin-top:28px}
+.boton-metodo.sec2{background:transparent;color:var(--cancha);border:2px solid var(--cancha);margin-left:8px;margin-top:8px}
