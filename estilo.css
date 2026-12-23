@@ -209,3 +209,4 @@ details[open]>div,.forma details[open]>ul{animation:subir 300ms var(--salida)}
 .metodo .galeria h2{margin-bottom:8px}
 .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
 .videos video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--noche)}
+.videos video:last-child:nth-child(odd){grid-column:1/-1}
