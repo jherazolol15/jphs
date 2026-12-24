@@ -216,3 +216,20 @@ details[open]>div,.forma details[open]>ul{animation:subir 300ms var(--salida)}
 .metodo .fase h2{margin-bottom:14px}
 .metodo .mas{margin-top:28px}
 .boton-metodo.sec2{background:transparent;color:var(--cancha);border:2px solid var(--cancha);margin-left:8px;margin-top:8px}
+.pizarra{margin:14px 0 0}
+.pz{display:block;width:100%;height:auto;border-radius:8px}
+@keyframes trazo{from{opacity:0}}
+.in .pz .fl{animation:trazo .7s .35s both}
+@media(prefers-reduced-motion:reduce){.in .pz .fl{animation:none}}
+.metodo article.sn::before{display:none}
+.metodo .asi{margin-top:44px}
+.flujo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}
+.flujo span{background:var(--cancha);color:#fff;font-weight:600;border-radius:999px;padding:7px 14px;font-size:.95rem}
+.flujo span.fin{background:var(--balon);color:var(--tinta)}
+.flujo b{color:var(--cancha);font-size:1.2rem}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0 0 6px;font-size:.92rem;font-weight:600;color:var(--cancha)}
+.leyenda li{display:flex;align-items:center;gap:7px}
+.leyenda .sw{display:inline-block;width:14px;height:14px;border-radius:50%}
+.leyenda .eq{background:var(--balon)}.leyenda .rv{background:#ff7a66}
+.leyenda .pa{width:22px;height:3px;border-radius:2px;background:var(--noche)}
+.leyenda .mv{width:22px;height:0;border-radius:0;border-top:3px dashed var(--balon)}
