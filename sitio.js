@@ -65,3 +65,21 @@ document.querySelectorAll('.etapa').forEach(etapa=>{
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.5});
   vids.forEach(v=>io.observe(v));
 })();
+
+;(function(){
+  var pzs=[].slice.call(document.querySelectorAll('svg.pz'));
+  if(!pzs.length)return;
+  var quita=function(s){[].slice.call(s.querySelectorAll('animate,animateTransform')).forEach(function(e){e.parentNode.removeChild(e)})};
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){pzs.forEach(quita);return}
+  if(!pzs[0].pauseAnimations)return;
+  var visibles=new Set(),pausa=false;
+  var aplicar=function(s){try{(visibles.has(s)&&!pausa)?s.unpauseAnimations():s.pauseAnimations()}catch(e){}};
+  pzs.forEach(function(s){s.pauseAnimations()});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?visibles.add(e.target):visibles.delete(e.target);aplicar(e.target)})},{threshold:.35});
+    pzs.forEach(function(s){io.observe(s)});
+  }else pzs.forEach(function(s){visibles.add(s);aplicar(s)});
+  [].slice.call(document.querySelectorAll('.pz-pausa')).forEach(function(b){
+    b.addEventListener('click',function(){pausa=!pausa;[].slice.call(document.querySelectorAll('.pz-pausa')).forEach(function(x){x.setAttribute('aria-pressed',pausa?'true':'false')});pzs.forEach(aplicar)});
+  });
+})();
