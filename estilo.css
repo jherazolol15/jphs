@@ -215,7 +215,7 @@ details[open]>div,.forma details[open]>ul{animation:subir 300ms var(--salida)}
 .metodo .fase{margin-top:36px}
 .metodo .fase h2{margin-bottom:14px}
 .metodo .mas{margin-top:28px}
-.boton-metodo.sec2{background:transparent;color:var(--cancha);border:2px solid var(--cancha);margin-left:8px;margin-top:8px}
+.boton-metodo.sec2{background:transparent;color:var(--cancha);border:2px solid var(--cancha);padding:11px 20px}
 .pizarra{margin:14px 0 0}
 .pz{display:block;width:100%;height:auto;border-radius:8px}
 .metodo article.sn::before{display:none}
@@ -234,3 +234,21 @@ details[open]>div,.forma details[open]>ul{animation:subir 300ms var(--salida)}
 .pz-pausa[aria-pressed="true"]{background:var(--cancha);color:#fff}
 .pz-pausa[aria-pressed="true"] .a,.pz-pausa[aria-pressed="false"] .b{display:none}
 @media(prefers-reduced-motion:reduce){.pz-pausa{display:none}}
+
+/* mejoras generales */
+.par{display:flex;flex-wrap:wrap;gap:10px}
+.modo{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.modo span{background:#e3eaf5;color:var(--cancha);font-weight:600;font-size:.88rem;border-radius:999px;padding:4px 12px}
+.acuerdo{margin-top:16px}
+.correo{margin-top:16px}
+.correo a{display:inline-block;padding:8px 0;color:var(--cancha);font-weight:600;overflow-wrap:anywhere}
+.fotos summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;padding:9px 0;color:var(--cancha);font-weight:600}
+.fotos summary::after{content:"";width:7px;height:7px;border:solid var(--cancha);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform 200ms var(--salida)}
+.indice{position:sticky;top:48px;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -24px 16px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--linea)}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:none;border:1.5px solid var(--linea);border-radius:999px;padding:8px 14px;color:var(--cancha);font-weight:600;font-size:.92rem;text-decoration:none}
+.indice a.activo{background:var(--cancha);border-color:var(--cancha);color:#fff}
+.fase[id]{scroll-margin-top:122px}
+.flota{display:flex;align-items:center;gap:8px}
+.flota svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:759px){.flota{padding:14px}.flota span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tray{gap:32px}}
