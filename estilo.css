@@ -252,3 +252,4 @@ details[open]>div,.forma details[open]>ul{animation:subir 300ms var(--salida)}
 .flota{display:flex;align-items:center;gap:8px}
 .flota svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:759px){.flota{padding:14px}.flota span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tray{gap:32px}}
+.proy .logo-app{display:block;width:84px;height:auto;margin-top:14px}
